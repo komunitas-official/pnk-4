@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNK | Perlindungan Nusantara Komunitas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    --cyan: #00f0ff;
+    --blue: #0080ff;
+    --red: #ff0040;
+    --dark: #000814;
+    --glow-cyan: 0 0 10px var(--cyan), 0 0 20px var(--cyan);
+    --glow-blue: 0 0 10px var(--blue), 0 0 20px var(--blue);
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* SPACE BACKGROUND */
+  #space {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* MAIN CONTAINER */
+  .page {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.5s;
+  }
+  .page.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* EAC STYLE LOGO PNK */
+  .logo-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto 30px;
+  }
+
+  .orbit {
+    position: absolute;
+    top: 50%; left: 50%;
+    border: 2px solid;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit1 {
+    width: 180px; height: 70px;
+    border-color: var(--red);
+    box-shadow: 0 0 15px var(--red);
+    animation: rotate 4s linear infinite;
+  }
+
+  .orbit2 {
+    width: 70px; height: 180px;
+    border-color: var(--cyan);
+    box-shadow: var(--glow-cyan);
+    animation: rotate 3s linear infinite reverse;
+  }
+
+  .orbit3 {
+    width: 140px; height: 140px;
+    border-color: var(--blue);
+    box-shadow: var(--glow-blue);
+    animation: rotate 5s linear infinite;
+    transform: translate(-50%, -50%) rotateX(60deg);
+  }
+
+  @keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .logo-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: var(--glow-cyan);
+    letter-spacing: 5px;
+  }
+
+  .subtitle {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+
+  /* 3D BUTTON */
+  .btn-3d {
+    background: linear-gradient(145deg, #001a2e, #002952);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 14px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 6px 0 #004466, 0 8px 15px rgba(0, 240, 255, 0.3);
+    transition: all 0.1s;
+    margin: 10px;
+    min-width: 200px;
+    text-transform: uppercase;
+  }
+
+  .btn-3d:active {
+    box-shadow: 0 2px 0 #004466, 0 4px 8px rgba(0, 240, 255, 0.3);
+    transform: translateY(4px);
+  }
+
+  .btn-3d:hover {
+    background: linear-gradient(145deg, #002952, #003d73);
+    text-shadow: var(--glow-cyan);
+  }
+
+  /* FORM STYLE */
+  .form-box {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid var(--cyan);
+    box-shadow: var(--glow-cyan);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+  }
+
+  .input-group {
+    margin-bottom: 15px;
+  }
+
+  .input-group label {
+    display: block;
+    color: var(--cyan);
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+  }
+
+  .input-group input, .input-group select, .input-group textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--blue);
+    color: #fff;
+    padding: 10px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+
+  /* SECURITY BADGE */
+  .security {
+    position: fixed;
+    top: 10px; right: 10px;
+    font-size: 0.6rem;
+    color: #0f0;
+    text-align: right;
+    z-index: 10;
+    background: rgba(0,0,0,0.7);
+    padding: 8px;
+    border: 1px solid #0f0;
+  }
+
+  .security .blink {
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* GRID KOMUNITAS */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 900px;
+    margin-top: 20px;
+  }
+
+  .card {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid var(--blue);
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-5px);
+  }
+
+  .card h3 {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .logo-container { width: 150px; height: 150px; }
+    .orbit1 { width: 135px; height: 52px; }
+    .orbit2 { width: 52px; height: 135px; }
+    .orbit3 { width: 105px; height: 105px; }
+    .logo-text { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+  <div id="space"></div>
+  
+  <div class="security">
+    <div>[ AES-256 ENCRYPTED ] <span class="blink">●</span></div>
+    <div>[ AI FIREWALL: ACTIVE ]</div>
+    <div id="ai-scan">AI SCAN: READY</div>
+  </div>
+
+  <!-- HALAMAN 1: LOGIN -->
+  <div class="page active" id="page-login">
+    <div class="logo-container">
+      <div class="orbit orbit1"></div>
+      <div class="orbit orbit2"></div>
+      <div class="orbit orbit3"></div>
+      <div class="logo-text">PNK</div>
+    </div>
+    <div class="subtitle">PERLINDUNGAN NUSANTARA KOMUNITAS</div>
+    
+    <div class="form-box">
+      <h1>SYSTEM ACCESS</h1>
+      <div class="input-group">
+        <label>USERNAME</label>
+        <input type="text" id="username" placeholder="Username bebas">
+      </div>
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <input type="password" id="password" placeholder="Password bebas">
+      </div>
+      <button class="btn-3d" onclick="goToPage('page-intro')">MASUK</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: INTRO PERKENALAN -->
+  <div class="page" id="page-intro">
+    <h1>INTRO PERKENALAN</h1>
+    <div class="form-box">
+      <div class="input-group">
+        <label>NAMA LENGKAP</label>
+        <input type="text" id="nama">
+      </div>
+      <div class="input-group">
+        <label>UMUR</label>
+        <input type="number" id="umur">
+      </div>
+      <div class="input-group">
+        <label>TANGGAL LAHIR</label>
+        <input type="date" id="tgl_lahir">
+      </div>
+      <div class="input-group">
+        <label>JENIS KELAMIN</label>
+        <select id="gender">
+          <option value="">Pilih</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>AKUN TIKTOK</label>
+        <input type="text" id="tiktok" placeholder="@username">
+      </div>
+      <div class="input-group">
+        <label>ASAL DARI</label>
+        <input type="text" id="asal" placeholder="Kota/Provinsi">
+      </div>
+      <div class="input-group">
+        <label>ALASAN BERGABUNG</label>
+        <textarea id="alasan" rows="3"></textarea>
+      </div>
+      <button class="btn-3d" onclick="submitIntro()">LANJUT KE WHATSAPP</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: PILIHAN KOMUNITAS -->
+  <div class="page" id="page-komunitas">
+    <h1>PILIH KOMUNITAS PNK</h1>
+    <div class="subtitle">Bergabung dengan jaringan Perlindungan Nusantara</div>
+    
+    <div class="grid-4">
+      <div class="card">
+        <h3>KOMUNITAS 1</h3>
+        <p>Grup WhatsApp Utama</p>
+        <button class="btn-3d" onclick="openLink('https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65')">JOIN WA</button>
+      </div>
+      
+      <div class="card">
+        <h3>KOMUNITAS 2</h3>
+        <p>Grup WhatsApp Bisnis</p>
+        <button class="btn-3d" onclick="openLink('https://chat.whatsapp.com/L0tUvAFxcw75l6oasLUjHL')">JOIN WA BISNIS</button>
+      </div>
+      
+      <div class="card">
+        <h3>SALURAN WA</h3>
+        <p>Channel Info PNK</p>
+        <button class="btn-3d" onclick="openLink('https://whatsapp.com/channel/0029VbCSJzPISTkPirtPBx1O')">MASUK CHANNEL</button>
+      </div>
+      
+      <div class="card">
+        <h3>TIKTOK OWNER</h3>
+        <p>@satriaofficial170</p>
+        <button class="btn-3d" onclick="openLink('https://www.tiktok.com/@satriaofficial170?_r=1&_t=ZS-95xEYRu2crA')">FOLLOW TIKTOK</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // SPACE BACKGROUND
+  function createStars() {
+    const space = document.getElementById('space');
+    for(let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      space.appendChild(star);
+    }
+  }
+
+  // PAGE NAVIGATION
+  function goToPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    fakeAIScan();
+  }
+
+  // SUBMIT INTRO
+  function submitIntro() {
+    const nama = document.getElementById('nama').value;
+    if(!nama) {
+      alert('[ERROR] Nama lengkap harus diisi!');
+      return;
+    }
+    alert(`[SUCCESS] Selamat datang ${nama}!\nData tersimpan di sistem PNK.`);
+    goToPage('page-komunitas');
+  }
+
+  // OPEN LINK
+  function openLink(url) {
+    fakeAIScan('REDIRECT');
+    setTimeout(() => {
+      window.open(url, '_blank');
+    }, 800);
+  }
+
+  // FAKE AI SECURITY
+  function fakeAIScan(status = 'SCANNING') {
+    const scanEl = document.getElementById('ai-scan');
+    scanEl.innerHTML = `AI SCAN: ${status}...`;
+    setTimeout(() => {
+      scanEl.innerHTML = 'AI SCAN: SECURE ✓';
+    }, 1500);
+  }
+
+  // INIT
+  window.onload = () => {
+    createStars();
+    fakeAIScan();
+  }
+</script>
+</body>
+</html>
